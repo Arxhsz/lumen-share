@@ -1,7 +1,9 @@
 // Fetches the encrypted pieces of one clip and decrypts them here in the browser.
 // The key is in the part of the address after #, which is never sent anywhere.
 "use strict";
-const HOME = "https://raw.githubusercontent.com/Arxhsz/lumen-share/";
+// The page lives at <account>.github.io, and the clips in that account's lumen-share.
+const owner = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);
+const HOME = `https://raw.githubusercontent.com/${owner ? owner[1] : "Arxhsz"}/lumen-share/`;
 const status = document.getElementById("status");
 
 function fail(message) {
@@ -15,7 +17,7 @@ async function show() {
   if (!found) return fail("This page shows clips shared with Lumen. Open a full share link to see one.");
   const [, expiresText, name, countText, keyText] = found;
   const expires = Number(expiresText), count = Number(countText);
-  if (count < 2 || count > 12) return fail("This link is not valid.");
+  if (count < 2 || count > 40) return fail("This link is not valid.");
   if (Date.now() / 1000 >= expires) return fail("This link has expired.");
   if (!window.crypto || !crypto.subtle) return fail("This browser cannot open encrypted clips.");
 

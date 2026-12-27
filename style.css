@@ -1,0 +1,15 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: #0b0b0b; color: #fff;
+       font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 10px; padding: 18px 24px; font-size: 18px; }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px 24px; }
+#view { width: 100%; display: flex; justify-content: center; }
+video, #view img { max-width: min(1100px, 100%); max-height: 72vh; border-radius: 14px; background: #000;
+                   box-shadow: 0 0 60px rgba(255, 255, 255, .08); }
+#status, #about, footer { color: rgba(255, 255, 255, .6); }
+.button { display: inline-block; padding: 9px 22px; border-radius: 20px; background: #fff; color: #000;
+          font-weight: 600; text-decoration: none; }
+.button[hidden] { display: none; }
+footer { padding: 18px 24px; text-align: center; font-size: 13px; }
+footer a { color: #fff; }

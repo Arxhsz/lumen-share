@@ -52,7 +52,10 @@ async function show() {
   note.hidden = false;
   const save = document.getElementById("save");
   save.href = address;
-  save.download = video ? "lumen-clip.mp4" : "lumen-screenshot.png";
+  const two = (n) => String(n).padStart(2, "0");
+  const now = new Date();
+  const when = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())} ${two(now.getHours())}.${two(now.getMinutes())}`;
+  save.download = video ? `Lumen clip ${when}.mp4` : `Lumen screenshot ${when}.png`;
   save.hidden = false;
 
   // Stop showing it the moment it runs out, even if the page was left open.
